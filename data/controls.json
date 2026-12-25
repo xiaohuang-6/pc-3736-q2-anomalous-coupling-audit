@@ -1,0 +1,19 @@
+{
+  "mode": "controls",
+  "q3_contamination": {"n1": 0.8, "n2_true": 0.0, "n3_true": 0.05, "k2_true": 1.25, "k2_mean": 1.24876886025, "k2_se": 0.0026624427729, "n2_upper_true_limit": 0.30, "n2_upper_mean": 0.30142762706, "n2_upper_se": 0.00380661330232, "n2_low_true_limit": 0.0, "n2_low_mean": 0.00792903776837, "n2_low_se": 0.0214928913424, "n3_mean": 0.0489164315486, "n3_se": 0.00403661410236},
+  "fractional_z3": {"Nc": 3, "n_frac": 9, "k2_true": 1.0, "k2_mean": 0.998812641863, "k2_se": 0.00150059754626, "y_true": -0.0740740740741, "y_mean": -0.0736089107764, "y_se": 0.000501978004085, "b2_true": -0.00925925925926, "b2_mean": -0.00964271583697, "b2_se": 0.000486461280192},
+  "nonzero_mean_shift": {"q_shift": 2, "lambda": 1, "b": 0.2, "k4_true": 1.6, "raw_k4_expected_theory": -30.4, "raw_k4_mean": -30.3560320445, "raw_k4_se": 0.0636985656217, "cent_k4_mean": 1.60851780458, "cent_k4_se": 0.0178701073068, "raw_y_mean": -2.94606921332, "raw_y_se": 0.00552019736288, "cent_y_mean": 0.0508372593962, "cent_y_se": 0.00141538855099, "y_true": 0.05},
+  "autocorr_freezing": {"p_stay": 0.9, "N_sub": 64, "B_sub": 64, "tau_int_theory": 19, "y_true": 0.0625, "chain_mean": -0.102912466921, "true_sd_of_mean": 0.0487929053178, "mean_naive_block_se": 0.040113549308, "se_underestimation_factor": 1.21636968455, "naive_95ci_coverage": 0.03515625},
+  "double_cancellation": [
+    {"lambda": 14.4, "N": 65536, "k4_exact_i128": 21.6081157563, "k4_orig_double": 21.6081157563, "rel_err_dbl_vs_i128": 8.22078546521e-16, "est_digits_lost": 0.869503084922, "cond_number_3Nlam": 1617802.97143},
+    {"lambda": 1000, "N": 65536, "k4_exact_i128": -26768.9719496, "k4_orig_double": -26768.9719496, "rel_err_dbl_vs_i128": 2.71805642289e-15, "est_digits_lost": 1.388848238, "cond_number_3Nlam": 112347428.571},
+    {"lambda": 100000, "N": 65536, "k4_exact_i128": -194710941.039, "k4_orig_double": -194710941.039, "rel_err_dbl_vs_i128": 1.68365241581e-14, "est_digits_lost": 2.18084220802, "cond_number_3Nlam": 11234742857.1},
+    {"lambda": 2000000, "N": 65536, "k4_exact_i128": -2062364073.19, "k4_orig_double": -2062364073.16, "rel_err_dbl_vs_i128": 1.66921345673e-11, "est_digits_lost": 5.1771016474, "cond_number_3Nlam": 224694857143}
+  ],
+  "se_cancellation_demo": {"offset": 1e8, "true_eps_sd": 1.0, "B": 64, "raw_var_one_pass": -12, "se_orig_one_pass": 0, "se_two_pass": 0.114389120629, "rel_err_one_pass": 1},
+  "student_skew_scaling": {"lambda": 0.05, "b": 0.05, "N": 4096, "pool_blocks": 262144, "block_mean": 0.000625254851978, "block_sd": 0.000639880981711, "block_skew_gamma1": 1.52102252239, "rows": [
+    {"B": 16, "n_trials": 16384, "z_mean_emp": -0.166503724626, "z_mean_se": 0.0088735497663, "z_mean_edgeworth": -0.190127815299, "z_sd_emp": 1.13581437009, "z_skew_emp": -0.675084647177},
+    {"B": 64, "n_trials": 4096, "z_mean_emp": -0.0852324139979, "z_mean_se": 0.0161063407488, "z_mean_edgeworth": -0.0950639076494, "z_sd_emp": 1.03080580792, "z_skew_emp": -0.299367331639},
+    {"B": 256, "n_trials": 1024, "z_mean_emp": -0.0373698601027, "z_mean_se": 0.0311154937201, "z_mean_edgeworth": -0.0475319538247, "z_sd_emp": 0.995695799044, "z_skew_emp": -0.0915494893273}
+  ]}
+}

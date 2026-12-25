@@ -1,0 +1,12 @@
+# LICENSE
+
+Text, proofs, documentation, and derived data files in this repository are licensed under
+**Creative Commons Attribution 4.0 International (CC BY 4.0)**
+(https://creativecommons.org/licenses/by/4.0/).
+
+Source code (`solve_fixed.cpp.gz`, `verify.py`, `verify.sh`, and `archive/solve.cpp` as archived
+from the problem benchmark) is licensed under the **Apache License, Version 2.0**
+(https://www.apache.org/licenses/LICENSE-2.0).
+
+Third-party papers cited in `proof.md` and `README.md` remain the copyright of their respective
+authors and publishers; no third-party full text or figure is redistributed here.

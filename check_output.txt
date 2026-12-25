@@ -1,0 +1,12 @@
+CHECK archive_audit: PASS (32768 rows, 4 shards, SHA-256 verified)
+CHECK theorem1_cumulant_inversion_and_bracket: PASS
+CHECK theorem2_fractional_nogo_and_mixture_bound: PASS
+CHECK theorem3_kstats_variance_poly_optimal_lambda: PASS
+CHECK theorem4_nf2_lsm_matching_and_dominance: PASS
+CHECK theorem5_diga_2020_repro_and_low_T_mu_ratio: PASS
+CHECK sci_touchard_2003_13876: PASS
+CHECK solve_fixed_parity_scan_controls: PASS
+CHECK solve_fixed_cpp_selftest: PASS
+CHECK manifest_sha256: PASS (24 files)
+CHECK tamper_tests: PASS (14/14 rejected)
+VERDICT_JSON {"archive_rows": 32768, "checks_passed": 10, "claim": "partial result", "cpp_selftest": "PASS", "manifest_entries": 24, "problem": "PC-3736", "tamper_tests_rejected": 14, "verdict": "PASS"}

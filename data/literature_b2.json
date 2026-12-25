@@ -1,0 +1,52 @@
+{
+  "bonanno_bonati_delia_2021": {
+    "arxiv": "2012.14000",
+    "journal": "JHEP 03 (2021) 111",
+    "citation_note": "arXiv:2610.00472 Sec. IV refers to \"Bonanno, D'Elia, and Verzichelli\" when citing Bonanno:2020hht; the actual authors of arXiv:2012.14000 are C. Bonanno, C. Bonati, and M. D'Elia.",
+    "continuum_table": [
+      {
+        "Nc": 3,
+        "chi_over_sigma2": 0.0289,
+        "chi_err": 0.0013,
+        "b2": -0.0216,
+        "b2_err": 0.0015,
+        "dilute_int_b2": -0.08333333333333333,
+        "dilute_frac_1overNc_b2": -0.009259259259259259,
+        "max_w2_fraction_if_mixed_with_1overNc": 0.038079999999999996
+      },
+      {
+        "Nc": 4,
+        "chi_over_sigma2": 0.02499,
+        "chi_err": 0.00054,
+        "b2": -0.0124,
+        "b2_err": 0.00096,
+        "dilute_int_b2": -0.08333333333333333,
+        "dilute_frac_1overNc_b2": -0.005208333333333333
+      },
+      {
+        "Nc": 6,
+        "chi_over_sigma2": 0.02214,
+        "chi_err": 0.00069,
+        "b2": -0.0042,
+        "b2_err": 0.001,
+        "dilute_int_b2": -0.08333333333333333,
+        "dilute_frac_1overNc_b2": -0.0023148148148148147
+      }
+    ],
+    "large_N_fit_b2_bar": -0.193,
+    "large_N_fit_b2_bar_err": 0.01,
+    "dilute_frac_b2_bar": -0.08333333333333333,
+    "ratio_measured_over_dilute_frac": 2.3160000000000003
+  },
+  "two_flavor_LO_chiPT_degenerate": {
+    "b2": -0.020833333333333332,
+    "kappa4_over_kappa2": 0.25,
+    "y_over_chi_top": -0.0625,
+    "note": "V(theta) = -m_pi^2 f_pi^2 cos(theta/2) for m_u = m_d; strictly violates dilute integer gas bound b2 <= -1/12."
+  },
+  "two_population_Nc3_bound": {
+    "note": "In a mixture of fractional q=1/3 (weight w_f) and integer q=1 (w_1), q=2 (w_2) with w_f+w_1+w_2=1, b2 = -(1/12)(w_f/9 + w_1 + 4 w_2). Matching b2(Nc=3) = -0.0216 yields w_2 <= (12*0.0216 - 1/9)/(4 - 1/9) = 0.0381 (and at +2 sigma, b2=-0.0246, w_2 <= 0.0473).",
+    "w2_max_central": 0.038079999999999996,
+    "w2_max_plus2sigma": 0.04733714285714286
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "two_loop_Nc3_Nf2": {
+    "beta0": 9.666666666666666,
+    "beta1": 76.66666666666667,
+    "d_MSbar": 0.004486167799808897,
+    "x_peak_rhoLambda": 0.49945055624999996,
+    "g2_at_peak": 9.483423080633953,
+    "alpha_s_at_peak": 0.7546668303573318,
+    "kappa1_GeV_m2_at_Lam03": 3886.200855932039,
+    "kappa2_GeV_m8_at_Lam03": 181923506.10071617,
+    "M_GeV": 0.09527237599965131,
+    "chi1_GeV2": 0.32017928320316663,
+    "chi2": 1.8523201291286322,
+    "b_tree_chi_top": 0.04765234026422824,
+    "Q2_share_m_eta2": 0.047652340264228266,
+    "Q2_share_V_anom0": 0.01235463035312652,
+    "dominance_threshold_chi2_chiTop_and_meta": 19.43577292172505,
+    "dominance_threshold_chi2_Vanom0": 31.09723667476008,
+    "chi1_zero_limit_chi2": 38.8715458434501,
+    "archive_b_max_03_chi2_cap": 11.66146375303503,
+    "T_I_over_Lambda": 0.7124462249390378,
+    "mu_I_over_Lambda": 2.4421442927960504,
+    "T_I_3fl_over_Lambda": 0.7396014417731618,
+    "mu_I_3fl_over_Lambda": 2.2242284230931695
+  },
+  "one_loop_Nc3_Nf2_sensitivity": {
+    "x_peak_rhoLambda": 0.27646153124999995,
+    "g2_at_peak": 6.353000458631324,
+    "alpha_s_at_peak": 0.5055557132281266,
+    "kappa1_GeV_m2_at_Lam03": 6205.495875290752,
+    "kappa2_GeV_m8_at_Lam03": 1146029989.2075346,
+    "M_GeV": 0.08346637533107637,
+    "chi1_GeV2": 0.30117762692650124,
+    "chi2": 4.049297383917064,
+    "chi2_ratio_1loop_over_2loop": 2.186067796942817
+  },
+  "low_T_mu_quadratic_expansion": {
+    "exact_cT_over_cmu": 11.240382790129546,
+    "pure_debye_cT_over_cmu": 13.159472534785811,
+    "cT_chi1_fd": 7.357107771110982,
+    "cmu_chi1_fd": 0.654526941090694,
+    "cT_chi1_moment": 7.357135934213366,
+    "cmu_chi1_moment": 0.6545271697218218,
+    "cT_chi2_fd": 15.236564739895542,
+    "cmu_chi2_fd": 1.3555296534129013,
+    "cT_chi2_moment": 15.23668283583684,
+    "cmu_chi2_moment": 1.3555306007208707,
+    "ratio_chi1_fd": 11.240343688299838,
+    "ratio_chi2_fd": 11.240303523817051,
+    "curvature_speedup_chi2_over_chi1": 2.0710073827752327,
+    "mean_x2_rho6": 0.3272635848609109,
+    "mean_x2_rho14": 0.4043150206331243,
+    "mean_x2_rho2": 0.2734502797273111,
+    "grid": [
+      {
+        "T_over_Lambda": 0.05,
+        "mu_over_Lambda": 0.0,
+        "chi1_ratio": 0.9817819796542997,
+        "chi2_ratio": 0.9626366677662994
+      },
+      {
+        "T_over_Lambda": 0.1,
+        "mu_over_Lambda": 0.0,
+        "chi1_ratio": 0.929145316704325,
+        "chi2_ratio": 0.8587827899277194
+      },
+      {
+        "T_over_Lambda": 0.2,
+        "mu_over_Lambda": 0.0,
+        "chi1_ratio": 0.7447364112003857,
+        "chi2_ratio": 0.5426729535629526
+      },
+      {
+        "T_over_Lambda": 0.5,
+        "mu_over_Lambda": 0.0,
+        "chi1_ratio": 0.1657621487888935,
+        "chi2_ratio": 0.023836621989053466
+      },
+      {
+        "T_over_Lambda": 0.0,
+        "mu_over_Lambda": 0.1,
+        "chi1_ratio": 0.9934775338808081,
+        "chi2_ratio": 0.986538973985878
+      },
+      {
+        "T_over_Lambda": 0.0,
+        "mu_over_Lambda": 0.2,
+        "chi1_ratio": 0.9741811275945064,
+        "chi2_ratio": 0.94726585638164
+      },
+      {
+        "T_over_Lambda": 0.0,
+        "mu_over_Lambda": 0.5,
+        "chi1_ratio": 0.8498185244787844,
+        "chi2_ratio": 0.7138381272558281
+      },
+      {
+        "T_over_Lambda": 0.0,
+        "mu_over_Lambda": 1.0,
+        "chi1_ratio": 0.5271786569173816,
+        "chi2_ratio": 0.2652280797685556
+      },
+      {
+        "T_over_Lambda": 0.2,
+        "mu_over_Lambda": 0.5,
+        "chi1_ratio": 0.6349804562288661,
+        "chi2_ratio": 0.3899201243857627
+      },
+      {
+        "T_over_Lambda": 0.5,
+        "mu_over_Lambda": 1.0,
+        "chi1_ratio": 0.09481066211054023,
+        "chi2_ratio": 0.007425247264657245
+      }
+    ]
+  },
+  "overlap_integral_audit": [
+    {
+      "Nf": 2,
+      "numeric_integral": 0.4934802264799915,
+      "myriad_1910_eq212": 0.4934802200544679,
+      "rel_err_myriad": 1.3020833160193774e-08,
+      "hitopthet_2003_eq542": 59.21762640653615,
+      "ratio_hitopthet_over_exact": 120.0
+    },
+    {
+      "Nf": 3,
+      "numeric_integral": 0.03524858714674769,
+      "myriad_1910_eq212": 0.03524858714674771,
+      "rel_err_myriad": 5.905678325504852e-16,
+      "hitopthet_2003_eq542": 39.47841760435743,
+      "ratio_hitopthet_over_exact": 1120.0
+    },
+    {
+      "Nf": 4,
+      "numeric_integral": 0.0035604633481563343,
+      "myriad_1910_eq212": 0.003560463348156334,
+      "rel_err_myriad": 1.2180461546353759e-16,
+      "hitopthet_2003_eq542": 16.44934066848226,
+      "ratio_hitopthet_over_exact": 4620.0
+    }
+  ],
+  "myriad_1910_appB_check": {
+    "note": "With canonical Phi = [(sigma+i*eta)I + (a0+i*pi).tau]/2 and L_kin = Tr(dPhi^dag dPhi), eq:sigmavev2 and eq:bromasses2 match exactly, whereas eq:symmasses2 (lines 1615-1618 of myriad.tex) has flipped signs on chi_1 and the bar_sigma^2 coefficients.",
+    "nontrivial_check_m2_l1_l2_c1_c2_l3": [
+      -0.1,
+      20.0,
+      5.0,
+      0.3,
+      2.0,
+      0.5
+    ],
+    "ms2_exact": 0.8,
+    "mp2_exact": 0.0,
+    "me2_exact": 0.696551724137931,
+    "ma2_exact": 1.193103448275862
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "pc": "PC-3736",
+  "pc_full": "PC-003736",
+  "claim": "partial result",
+  "title": "Partial result: Rigorous audit, exact cumulant/matching theorems, and primary-source convention reconciliation for |Q|=2 anomalous couplings in PC-3736",
+  "open_status": "Nonperturbative Nc=3, Nf=2 QCD matching of chi_2(T, mu) and physical vacuum P_{V_chi}(Q) remain open.",
+  "archive": {
+    "total_rows": 32768,
+    "shards": 4,
+    "rows_per_shard": 8192,
+    "volumes": [
+      20,
+      40,
+      80,
+      160
+    ],
+    "dead_Nt_column": [
+      6,
+      8,
+      10,
+      12
+    ],
+    "b_domain_cap": 0.3,
+    "neg_c2_counts": [
+      68,
+      72,
+      100,
+      143
+    ],
+    "all_z_c2_mean": -0.0535671495365803,
+    "all_z_c2_se": 0.005682284361312254,
+    "all_z_c2_skew": -0.22586288011045855,
+    "all_z_c2_var": 1.0580248350822827,
+    "all_z_k2_mean": -0.002815779000299931,
+    "all_z_k2_var": 1.0429558796948375,
+    "student_t63_var": 1.0327868852459017
+  },
+  "theorems": {
+    "theorem1_bracket": "(10*k4 - k6 - 9*k2)/(60*V) <= n2 <= (k4 - k2)/(12*V); k4 - k2 >= 0 and k6 - 5*k4 + 4*k2 >= 0 necessary for integer compound Skellam.",
+    "theorem2_nogo": "Any vacuum with b2 > -1/12 strictly refutes dilute integer-charge multi-instanton gases; quenched SU(3) b2=-0.0216(15) (arXiv:2012.14000) allows w2 <= 0.0381 (central) in a hybrid 1/3 + integer mixture.",
+    "theorem3_variance_and_opt": {
+      "A_poly": "36*b*l + (36 + 396*b + 306*b^2)*l^2 + (72 + 216*b)*l^3 + 24*l^4",
+      "raw_k4_bias": "4*k3*mu1 - 2*mu1^4",
+      "lambda_star_b025": 0.2551485991815877,
+      "lambda_star_b100": 0.3438385532023692
+    },
+    "theorem4_dominance": {
+      "b_tree_mapping": "chi2 * f_pi^2 / (chi1 + chi2 * f_pi^2) = 2 * chi2 * f_pi^2 / m_eta0^2",
+      "threshold_chi2_chiTop_and_meta": 19.43577292172505,
+      "threshold_chi2_Vanom0": 31.09723667476008,
+      "archive_b03_chi2_cap": 11.66146375303503
+    },
+    "theorem5_diga_low_T_mu": {
+      "exact_cT_over_cmu": 11.240382790129546,
+      "curvature_speedup_chi2_over_chi1": 2.0710073827752327,
+      "alpha_s_at_peak": 0.7546668303573318,
+      "chi2_ratio_1loop_over_2loop": 2.186067796942817
+    }
+  },
+  "diga_1910_14052_repro": {
+    "kappa1_GeV_m2": 3886.200855932039,
+    "kappa2_GeV_m8": 181923506.10071617,
+    "M_GeV": 0.09527237599965131,
+    "chi1_GeV2": 0.32017928320316663,
+    "chi2": 1.8523201291286322,
+    "b_tree": 0.04765234026422824,
+    "T_I_over_Lambda_2fl": 0.7124462249390378,
+    "mu_I_over_Lambda_2fl": 2.4421442927960504
+  },
+  "literature_b2": {
+    "Nc3_lattice": -0.0216,
+    "Nc3_lattice_err": 0.0015,
+    "large_N_b2_bar": -0.193,
+    "LO_chiPT_Nf2": -0.020833333333333332
+  },
+  "controls_highlights": {
+    "q3_naive_n2_upper": 0.30142762706,
+    "q3_bracket_n2_low": 0.00792903776837,
+    "q3_n3_hat": 0.0489164315486,
+    "frac_z3_y_mean": -0.0736089107764,
+    "frac_z3_b2_mean": -0.00964271583697,
+    "shift2_raw_k4_mean": -30.3560320445,
+    "shift2_cent_k4_mean": 1.60851780458,
+    "autocorr_chain_mean": -0.102912466921,
+    "autocorr_naive_95ci_coverage": 0.03515625,
+    "dbl_cancel_lam2e6_digits_lost": 5.1771016474,
+    "se_one_pass_clamped": 0,
+    "se_two_pass": 0.114389120629
+  },
+  "tamper_tests_count": 14
+}
