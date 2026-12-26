@@ -1,4 +1,17 @@
 {
+  "giusti_petrarca_taglienti_2007": {
+    "arxiv": "0705.2352",
+    "journal": "Phys. Rev. D 76, 094510 (2007)",
+    "doi": "10.1103/PhysRevD.76.094510",
+    "Q4con_over_Q2": 0.3,
+    "Q4con_over_Q2_err": 0.11,
+    "Q4con_over_Q2_A3_stat_err": 0.05,
+    "dilute_instanton_Q4con_over_Q2": 1.0,
+    "b2_equiv": -0.025,
+    "b2_equiv_err": 0.009166666666666667,
+    "dilute_instanton_b2": -0.08333333333333333,
+    "note": "Earlier lattice exclusion of the single-charge (Q=1) dilute instanton gas theta-dependence in SU(3) Yang-Mills theory: <Q^4>_con/<Q^2> = 0.30(11) (finest lattice A3 central value with A1-B1 finite-volume difference added in quadrature), incompatible with the instanton prediction 1 (algebraically the same test as b2 > -1/12). Theorem 2(4)-(5) extends this test to arbitrary dilute gases of multiple integer charges with non-negative weights and provides the hybrid mixture bound."
+  },
   "bonanno_bonati_delia_2021": {
     "arxiv": "2012.14000",
     "journal": "JHEP 03 (2021) 111",

@@ -8,8 +8,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6011,
-      "sha256": "2da3c076e3751be9823b9eae7381f5e7ab6a5827e3584d926cbb9e7955fd5e87"
+      "bytes": 6634,
+      "sha256": "155abf865fa51d23f394149f48f4002f20ed18c11e378e405d9e4d74471bdf73"
     },
     {
       "path": "archive/results_0.json.gz",
@@ -48,13 +48,13 @@
     },
     {
       "path": "data/diga_2020_check.json",
-      "bytes": 5121,
-      "sha256": "06479af17fe8846a26ddab12efc013552e3031cc8e165c9d84a573beed086b2e"
+      "bytes": 5300,
+      "sha256": "e408131f1f9297e8abaebafbabcc6219fa4330d8bb26388eaaddc1c1e84cf117"
     },
     {
       "path": "data/literature_b2.json",
-      "bytes": 2000,
-      "sha256": "0a8a6b1a638ef475e9dfd5e6a7d6c7e55e33f2064099d5b12188cb48caf410eb"
+      "bytes": 2908,
+      "sha256": "ff92628aa71a09c66b42bf6fa6ddd07110948243c71a4e1852e546695a0e3384"
     },
     {
       "path": "data/parity_0.json",
@@ -93,13 +93,13 @@
     },
     {
       "path": "log.md",
-      "bytes": 5493,
-      "sha256": "9bb991756a3fb2d5fc53cb1183779320326ec8d53563d19aa0845a9179493823"
+      "bytes": 8185,
+      "sha256": "0ad96c3e62c50f921773ad08eb99d23afbc45436925912fb171b1eb8820b5c70"
     },
     {
       "path": "proof.md",
-      "bytes": 53452,
-      "sha256": "1b05d5c2d2b00c9a23b57a6bbf2651ad40d9c84374e6de2fcccd7c0fd0e3959e"
+      "bytes": 60458,
+      "sha256": "c9cd74f4c7103e48873b757309e614bc46848334a2e16425b401856884fc5c31"
     },
     {
       "path": "solve_fixed.cpp.gz",
@@ -108,13 +108,13 @@
     },
     {
       "path": "summary.json",
-      "bytes": 3232,
-      "sha256": "ce882e3099bd036d4a973e455f26d1bbd877bba23cfeae97230245c4f692b7b7"
+      "bytes": 3842,
+      "sha256": "c680c6e26f70a22dae7e68af59f362609673ea67bbcf16f4d4b939074ec2de0b"
     },
     {
       "path": "verify.py",
-      "bytes": 22559,
-      "sha256": "0ebc02f3f9edbe8683878eb3dc1826aeb8a121464966ade309dcbeab3280bc14"
+      "bytes": 26324,
+      "sha256": "8acfd7837010d17b7c5c9a04a03bb949d11ee975e0b4af7fb3f650fc6643dfce"
     },
     {
       "path": "verify.sh",

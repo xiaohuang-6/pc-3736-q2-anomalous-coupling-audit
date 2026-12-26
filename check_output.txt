@@ -8,5 +8,5 @@ CHECK sci_touchard_2003_13876: PASS
 CHECK solve_fixed_parity_scan_controls: PASS
 CHECK solve_fixed_cpp_selftest: PASS
 CHECK manifest_sha256: PASS (24 files)
-CHECK tamper_tests: PASS (14/14 rejected)
-VERDICT_JSON {"archive_rows": 32768, "checks_passed": 10, "claim": "partial result", "cpp_selftest": "PASS", "manifest_entries": 24, "problem": "PC-3736", "tamper_tests_rejected": 14, "verdict": "PASS"}
+CHECK tamper_tests: PASS (16/16 rejected)
+VERDICT_JSON {"archive_rows": 32768, "checks_passed": 10, "claim": "partial result", "cpp_selftest": "PASS", "manifest_entries": 24, "problem": "PC-3736", "tamper_tests_rejected": 16, "verdict": "PASS"}

@@ -100,6 +100,17 @@ def verify_theorem2(lit):
     dilute_bound = Fraction(-1, 12)
     assert abs(lit["two_flavor_LO_chiPT_degenerate"]["b2"] - (-1.0 / 48.0)) < 1e-15
     assert lit["two_flavor_LO_chiPT_degenerate"]["b2"] > float(dilute_bound)
+    # Earlier lattice exclusion: Giusti, Petrarca, Taglienti (PRD 76, 094510 (2007), arXiv:0705.2352)
+    gpt = lit["giusti_petrarca_taglienti_2007"]
+    assert abs(gpt["b2_equiv"] - (-gpt["Q4con_over_Q2"] / 12.0)) < 1e-15
+    assert abs(gpt["b2_equiv_err"] - (gpt["Q4con_over_Q2_err"] / 12.0)) < 1e-15
+    assert gpt["Q4con_over_Q2"] + 3.0 * gpt["Q4con_over_Q2_err"] < gpt["dilute_instanton_Q4con_over_Q2"]
+    assert gpt["b2_equiv"] - 3.0 * gpt["b2_equiv_err"] > float(dilute_bound)
+    # Multi-charge dilute integer gas extension: any non-negative weights give b2 <= -1/12
+    ws = [Fraction(3, 5), Fraction(1, 5), Fraction(3, 25), Fraction(2, 25)]
+    k2_int = sum(ws[q - 1] * q ** 2 for q in range(1, 5))
+    k4_int = sum(ws[q - 1] * q ** 4 for q in range(1, 5))
+    assert Fraction(-k4_int, 12 * k2_int) <= dilute_bound
     bb = lit["bonanno_bonati_delia_2021"]
     assert abs(bb["large_N_fit_b2_bar"] - (-0.193)) < 1e-12
     for row in bb["continuum_table"]:
@@ -173,24 +184,71 @@ def verify_theorem3(thm, poly_coeffs):
 def verify_theorem4(diga):
     t2 = diga["two_loop_Nc3_Nf2"]
     fp, me = 0.093, 0.820
-    assert abs(t2["dominance_threshold_chi2_chiTop_and_meta"] - me ** 2 / (4 * fp ** 2)) < 1e-12
+    assert t2["chi_top_tree_massless"] == 0.0
+    assert abs(t2["dominance_threshold_chi2_frozen_curv_and_meta"] - me ** 2 / (4 * fp ** 2)) < 1e-12
     assert abs(t2["dominance_threshold_chi2_Vanom0"] - 2 * me ** 2 / (5 * fp ** 2)) < 1e-12
     assert abs(t2["chi1_zero_limit_chi2"] - me ** 2 / (2 * fp ** 2)) < 1e-12
     assert abs(t2["archive_b_max_03_chi2_cap"] - 0.3 * me ** 2 / (2 * fp ** 2)) < 1e-12
-    assert t2["archive_b_max_03_chi2_cap"] < t2["dominance_threshold_chi2_chiTop_and_meta"]
+    assert t2["archive_b_max_03_chi2_cap"] < t2["dominance_threshold_chi2_frozen_curv_and_meta"]
     # Verify 1910.14052 vacuum parameter consistency
     assert abs(2 * t2["chi1_GeV2"] + 2 * t2["chi2"] * fp ** 2 - me ** 2) < 1e-12
-    assert abs(t2["b_tree_chi_top"] - t2["Q2_share_m_eta2"]) < 1e-12
-    # Verify App. B finite-difference point
+    assert abs(t2["b_frozen_anom"] - t2["Q2_share_frozen_curv"]) < 1e-12
+    assert abs(t2["Q2_share_frozen_curv"] - t2["Q2_share_m_eta2"]) < 1e-12
+    # Verify App. B finite-difference point AND exact U(1)_A theta-removal invariance in the massless model
     m2, l1, l2, c1, c2, l3 = diga["myriad_1910_appB_check"]["nontrivial_check_m2_l1_l2_c1_c2_l3"]
     s0_sq = -2.0 * (m2 - c1) / (l1 + 2 * l2 + 2 * l3 - c2)
-    def V(s, e, a, p):
+    def V_theta(s, e, a, p, theta):
         p11 = complex(s + a, e + p) / 2.0
         p22 = complex(s - a, e - p) / 2.0
+        e_it = complex(math.cos(theta), math.sin(theta))
         tr1 = abs(p11) ** 2 + abs(p22) ** 2
         tr2 = abs(p11) ** 4 + abs(p22) ** 4
-        det = p11 * p22
+        det = e_it * (p11 * p22)
         return m2 * tr1 + l1 * tr2 + l2 * tr1 ** 2 - 2 * c1 * det.real - 2 * c2 * (det * det).real + 2 * l3 * tr1 * det.real
+    def V(s, e, a, p):
+        return V_theta(s, e, a, p, 0.0)
+    # Check V(exp(-i theta/2) Phi; theta) == V(Phi; 0) for nontrivial Phi and theta
+    for th in [0.3, 1.1, 2.5]:
+        rot = complex(math.cos(-th / 2.0), math.sin(-th / 2.0))
+        p11 = rot * complex(0.41, -0.17)
+        p22 = rot * complex(0.23, 0.29)
+        s_r, e_r = (p11 + p22).real, (p11 + p22).imag
+        a_r, p_r = (p11 - p22).real, (p11 - p22).imag
+        assert abs(V_theta(s_r, e_r, a_r, p_r, th) - V(0.64, 0.12, 0.18, -0.46)) < 1e-13
+    # Verify frozen-condensate curvature K_anom = V_anom''(0) = m_eta0^2 * f_pi^2 / 4 (at l3=0)
+    c1_v, c2_v = t2["chi1_GeV2"], t2["chi2"]
+    def V_anom(th):
+        return -0.5 * c1_v * fp ** 2 * math.cos(th) - 0.125 * c2_v * fp ** 4 * math.cos(2.0 * th)
+    h_th = 1e-4
+    K_anom_fd = (V_anom(h_th) - 2.0 * V_anom(0.0) + V_anom(-h_th)) / h_th ** 2
+    K_anom_exact = 0.25 * me ** 2 * fp ** 2
+    assert abs(K_anom_fd - K_anom_exact) / K_anom_exact < 1e-7
+    # With small degenerate quark mass (m_pi = 0.135 GeV), minimized tree-level chi_top matches series formula
+    mpi = 0.135
+    def V_mass_min(th):
+        # Exact quadratic minimization of 0.5*mpi^2*fp^2*phi^2 + 0.5*K_anom*(th + 2*phi)^2 (matches small-theta limit)
+        # Check by direct 1D golden-section minimization of full cosine potential
+        a_lo, a_hi = -1.0, 1.0
+        gr = (math.sqrt(5.0) - 1.0) / 2.0
+        def f(phi):
+            return -mpi ** 2 * fp ** 2 * math.cos(phi) + V_anom(th + 2.0 * phi)
+        x1 = a_hi - gr * (a_hi - a_lo)
+        x2 = a_lo + gr * (a_hi - a_lo)
+        f1, f2 = f(x1), f(x2)
+        for _ in range(80):
+            if f1 > f2:
+                a_lo, x1, f1 = x1, x2, f2
+                x2 = a_lo + gr * (a_hi - a_lo)
+                f2 = f(x2)
+            else:
+                a_hi, x2, f2 = x2, x1, f1
+                x1 = a_hi - gr * (a_hi - a_lo)
+                f1 = f(x1)
+        return min(f1, f2)
+    h_m = 1e-3
+    chi_top_mq = (V_mass_min(h_m) - 2.0 * V_mass_min(0.0) + V_mass_min(-h_m)) / h_m ** 2
+    chi_top_series = 0.25 * fp ** 2 * (mpi ** 2 * me ** 2) / (mpi ** 2 + me ** 2)
+    assert abs(chi_top_mq - chi_top_series) / chi_top_series < 1e-3
     h = 1e-5
     s0 = math.sqrt(s0_sq)
     for idx, target in [(0, -2 * (m2 - c1)), (1, 2 * c1 + (2 * c2 - l3) * s0_sq), (2, 2 * c1 + (l1 + c2 - l3) * s0_sq), (3, 0.0)]:
@@ -386,9 +444,9 @@ def main():
     assert verify_manifest(manifest_lines)
     assert summary["pc"] == "PC-3736" and summary["claim"] == "partial result"
     assert summary["archive"]["total_rows"] == 32768
-    assert summary["tamper_tests_count"] == 14
+    assert summary["tamper_tests_count"] == 16
 
-    # 14 active tamper tests
+    # 16 active tamper tests
     tampers = []
 
     def t1():
@@ -440,7 +498,7 @@ def main():
 
     def t9():
         bad = copy.deepcopy(diga)
-        bad["two_loop_Nc3_Nf2"]["dominance_threshold_chi2_chiTop_and_meta"] = 10.0
+        bad["two_loop_Nc3_Nf2"]["dominance_threshold_chi2_frozen_curv_and_meta"] = 10.0
         verify_theorem4(bad)
     tampers.append(expect_rejected("T09_theorem4_dominance_threshold", t9))
 
@@ -477,6 +535,18 @@ def main():
         verify_theorem3(bad, poly_coeffs)
     tampers.append(expect_rejected("T14_selftest_k4_frac", t14))
 
+    def t15():
+        bad = copy.deepcopy(lit)
+        bad["giusti_petrarca_taglienti_2007"]["b2_equiv"] = -0.08333333333333333
+        verify_theorem2(bad)
+    tampers.append(expect_rejected("T15_theorem2_giusti_2007_b2", t15))
+
+    def t16():
+        bad = copy.deepcopy(diga)
+        bad["two_loop_Nc3_Nf2"]["chi_top_tree_massless"] = 0.00145
+        verify_theorem4(bad)
+    tampers.append(expect_rejected("T16_theorem4_massless_chi_top_nonzero", t16))
+
     verdict = {
         "problem": "PC-3736",
         "claim": "partial result",
@@ -497,7 +567,7 @@ def main():
     print("CHECK solve_fixed_parity_scan_controls: PASS")
     print(f"CHECK solve_fixed_cpp_selftest: {cpp_status}")
     print(f"CHECK manifest_sha256: PASS ({verdict['manifest_entries']} files)")
-    print(f"CHECK tamper_tests: PASS ({len(tampers)}/14 rejected)")
+    print(f"CHECK tamper_tests: PASS ({len(tampers)}/16 rejected)")
     print("VERDICT_JSON " + json.dumps(verdict, sort_keys=True))
 
 
